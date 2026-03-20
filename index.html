@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aarav Sharma | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(
+        circle at top,
+        #121826 0,
+        #050816 45%,
+        #02010f 100%
+      );
+      color: #f9fafb;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4vw;
+      background: rgba(3, 7, 18, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #22c55e, #22d3ee);
+      transition: width 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: #f9fafb;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav a.active-link {
+      color: #22c55e;
+    }
+
+    .section {
+      padding: 5rem 6vw;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 50%;
+      height: 3px;
+      margin-top: 0.4rem;
+      background: linear-gradient(to right, #22c55e, #22d3ee);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+      align-items: center;
+      gap: 3rem;
+      padding-top: 6rem;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      border: 3px solid rgba(34, 197, 94, 0.7);
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.9);
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: translateY(-6px) rotate(-2deg);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 1);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(23, 37, 84, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+    }
+
+    .hero-right h1 {
+      font-size: 2.5rem;
+      margin: 1rem 0 0.6rem;
+    }
+
+    .subtitle {
+      color: #cbd5f5;
+      max-width: 34rem;
+      line-height: 1.6;
+    }
+
+    .contact-inline {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .hero-buttons {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease,
+        box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(to right, #22c55e, #22d3ee);
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 12px 25px rgba(8, 47, 73, 0.7);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 35px rgba(8, 47, 73, 0.9);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn.secondary:hover {
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+      transition: transform 0.22s ease, box-shadow 0.22s ease,
+        border-color 0.22s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 25px 55px rgba(15, 23, 42, 1);
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    .tech {
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      margin-bottom: 0.75rem;
+    }
+
+    .output {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.3fr);
+      gap: 2rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .resume-box {
+      border-radius: 1rem;
+      padding: 1.5rem;
+      background: linear-gradient(
+        135deg,
+        rgba(34, 197, 94, 0.08),
+        rgba(56, 189, 248, 0.08)
+      );
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+      gap: 2rem;
+    }
+
+    .contact-info p {
+      margin: 0.3rem 0;
+      color: #e5e7eb;
+    }
+
+    .contact-form {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 1.75rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+      color: #e5e7eb;
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f9fafb;
+      padding: 0.55rem 0.7rem;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.6);
+    }
+
+    .status {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #bbf7d0;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      max-width: 480px;
+      width: 100%;
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 1);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #e5e7eb;
+    }
+
+    .modal-close:hover {
+      color: #facc15;
+    }
+
+    .modal-tech {
+      font-size: 0.9rem;
+      color: #a5b4fc;
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-output {
+      margin-top: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .projects-grid,
+      .about-content,
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .nav a {
+        margin-left: 1rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .hero-right h1 {
+        font-size: 2rem;
+      }
+
+      .section {
+        padding: 4rem 5vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="logo">Aarav Sharma</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="section hero">
+    <div class="hero-left">
+      <img
+        src="https://i.pravatar.cc/160?img=12"
+        alt="Profile"
+        class="profile-pic"
+      />
+    </div>
+    <div class="hero-right">
+      <p class="tag">Full Stack Web Developer</p>
+      <h1>Hi, I’m Aarav Sharma</h1>
+      <p class="subtitle">
+        I build interactive web applications using HTML, CSS, JavaScript, React,
+        Node.js and modern databases.
+      </p>
+      <div class="contact-inline">
+        <span>Email: aarav.dev.portfolio@example.com</span>
+        <span>Phone: +91-98452-67321</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="card">
+        <h3>Smart Traffic Signal Simulator</h3>
+        <p class="tech">HTML • CSS • JavaScript • Node.js</p>
+        <p>
+          A browser‑based traffic signal simulator that cycles through red, yellow
+          and green lights and adapts timings based on virtual traffic density.
+        </p>
+        <p class="output">
+          Output: The user sees an animated junction with cars moving on lanes,
+          signals changing in real time, and countdown timers for each light.
+        </p>
+        <p class="output">
+          The simulator allows testing different traffic patterns and instantly
+          shows how queue length and timing changes affect flow at the junction.
+        </p>
+        <p class="output">
+          Similar live demo:
+          <a
+            href="https://codesandbox.io/s/traffic-signal-simulator-kkbmi"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Traffic Signal Simulator (CodeSandbox)
+          </a>
+        </p>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card">
+        <h3>Campus Student Portal</h3>
+        <p class="tech">React • Express • MongoDB</p>
+        <p>
+          A mini student portal that consolidates attendance, fee status and
+          important announcements into an interactive dashboard.
+        </p>
+        <p class="output">
+          Output: Students see a responsive dashboard with cards for attendance
+          percentage, fee due status, and a list of latest notices.
+        </p>
+        <p class="output">
+          The portal uses colored badges (for example green for “Paid”, orange for
+          “Pending”) and simple charts so users quickly understand their status.
+        </p>
+        <p class="output">
+          UI inspiration:
+          <a
+            href="https://dribbble.com/shots/26270402-Student-Portal-Dashboard-Web-App-Design"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Student Portal Dashboard design
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalTech" class="modal-tech"></p>
+      <p id="modalDescription"></p>
+      <p id="modalOutput" class="modal-output"></p>
+    </div>
+  </div>
+
+  <!-- About / Resume -->
+  <section id="about" class="section">
+    <h2 class="section-title">About / Resume</h2>
+    <div class="about-content">
+      <div>
+        <h3>About Me</h3>
+        <p>
+          I’m a full stack web development intern who enjoys turning ideas into
+          clean and responsive web experiences. I focus on writing readable
+          code and building user‑friendly interfaces.
+        </p>
+        <p>
+          I enjoy working with JavaScript, React and Node.js, and I’m constantly
+          exploring better ways to design, build and deploy web applications.
+        </p>
+        <h3>Skills</h3>
+        <ul class="skills-list">
+          <li>HTML, CSS, JavaScript, React</li>
+          <li>Node.js, Express</li>
+          <li>MongoDB, MySQL</li>
+          <li>Git, GitHub, REST APIs</li>
+        </ul>
+      </div>
+      <div class="resume-box">
+        <h3>Resume</h3>
+        <p>You can download my latest resume here:</p>
+        <a href="Aarav_Sharma_Resume.pdf" class="btn primary" target="_blank">
+          Download Resume
+        </a>
+        <p style="margin-top:0.6rem;font-size:0.8rem;color:#e5e7eb;">
+          (Place a PDF file named <b>Aarav_Sharma_Resume.pdf</b> in the same
+          folder as this HTML file.)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Email: aarav.dev.portfolio@example.com</p>
+        <p>Phone: +91-98452-67321</p>
+        <p>Location: Bengaluru, India</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label>Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Your email" required />
+        </div>
+        <div class="field">
+          <label>Subject</label>
+          <input type="text" id="subject" placeholder="Subject" required />
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea
+            id="message"
+            rows="4"
+            placeholder="Your message"
+            required
+          ></textarea>
+        </div>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="formStatus" class="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Contact form front‑end feedback
+    document
+      .getElementById("contactForm")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("formStatus").textContent =
+          "Thank you! Your message would be sent (backend can be added later).";
+        this.reset();
+      });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav a");
+
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 120 && rect.bottom > 120) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active-link");
+        const hrefId = link.getAttribute("href").slice(1);
+        if (hrefId === currentId) {
+          link.classList.add("active-link");
+        }
+      });
+    });
+
+    // Project details modal
+    const modal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTech = document.getElementById("modalTech");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalOutput = document.getElementById("modalOutput");
+    const modalClose = document.querySelector(".modal-close");
+
+    const projectDetails = [
+      {
+        title: "Smart Traffic Signal Simulator",
+        tech: "HTML • CSS • JavaScript • Node.js",
+        description:
+          "Simulates multiple intersections with dynamic signal timings based on vehicle queue length and custom rules.",
+        output:
+          "Shows animated lanes, changing lights and live timers so users can test different traffic scenarios."
+      },
+      {
+        title: "Campus Student Portal",
+        tech: "React • Express • MongoDB",
+        description:
+          "Provides a unified portal for students to see attendance, fee status and important notices with role‑based access.",
+        output:
+          "Displays responsive charts, cards and filters that update instantly when backend data changes."
+      }
+    ];
+
+    const projectCards = document.querySelectorAll(".projects-grid .card");
+
+    projectCards.forEach((card, index) => {
+      card.addEventListener("click", () => {
+        const data = projectDetails[index];
+        modalTitle.textContent = data.title;
+        modalTech.textContent = data.tech;
+        modalDescription.textContent = data.description;
+        modalOutput.textContent = "Output: " + data.output;
+        modal.style.display = "flex";
+      });
+    });
+
+    modalClose.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
